@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <title>Charlespediu</title>
+    <style>
+        :root {
+            --primary-color: #00152e;
+            --accent-color: #007bff;
+            --text-light: #ffffff;
+            --bg-light: #ffffff;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--primary-color);
+            background-color: #000000;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: var(--primary-color);
+            color: var(--text-light); 
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Corrigido o nome aqui para bater com o HTML */
+        .navbar-navcoiso {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-link {
+            color: #ccc;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-color);
+        }
+
+        .search-form {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .search-form input {
+            padding: 0.5rem 1rem;
+            border: 1px solid #333;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            outline: none;
+        }
+        .btn-search {
+            padding: 0.5rem 1.2rem;
+            border: 1px solid var(--accent-color);
+            background: transparent;
+            color: var(--accent-color);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-search:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* Menu Hambúrguer (Mobile) */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+        }
+
+        /* Carousel */
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 800px; 
+            overflow: hidden;
+            background: #111;
+        }
+        .carousel-inner {
+            display: flex;
+            height: 100%;
+            width: 100%;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .carousel-item {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: flex-end; 
+            justify-content: center;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            padding-bottom: 100px;
+        }
+        
+        .carousel-item::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 30%, transparent 70%);
+            z-index: 1;
+        }
+
+        .carousel-item:nth-child(1) { background-image: url('imagem/sherek.jpg'); }
+        .carousel-item:nth-child(2) { background-image: url('imagem/sherek.jpg'); }
+        .carousel-item:nth-child(3) { background-image: url('imagem/sherek.jpg'); }
+
+        .carousel-caption {
+            color: white;
+            z-index: 10;
+            text-align: center;
+            max-width: 80%;
+        }
+        .carousel-caption h5 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.5);
+        }
+        .carousel-caption h5::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            cursor: pointer;
+            z-index: 20;
+            border-radius: 20%;
+            transition: 0.3s;
+        }
+        .carousel-control:hover { background: var(--accent-color); }
+        .prev { left: 20px; }
+        .next { right: 20px; }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 20;
+        }
+        .indicator {
+            width: 40px; height: 6px; border-radius: 3px;
+            background: rgba(255, 255, 255, 0.3);
+            border: none; cursor: pointer; transition: 0.3s;
+        }
+        .indicator.active { background: var(--accent-color); width: 60px; }
+
+        footer {
+            background: #111; color: #888; padding: 3rem; text-align: center;
+        }
+
+        /* --- CONFIGURAÇÃO MOBILE (CORRIGIDA) --- (isso aq qm fez foi a IA)*/
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+            .navbar-navcoiso {
+                display: none; 
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--primary-color);
+                padding: 1rem;
+                text-align: center;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+            }
+            .navbar-navcoiso.active {
+                display: flex; /* Mostra o menu quando clicado */
+            }
+            .carousel { height: 500px; }
+            .carousel-caption h5 { font-size: 2rem; }
+            .search-form { display: none; } /* Esconde busca no mobile para limpar visual */
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="navbar-brand" href="#">NavBar</a>
+    
+    <!-- Botão que aparece no celular -->
+    <div class="menu-toggle" id="mobile-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <ul class="navbar-navcoiso" id="nav-list">
+        <li><a class="nav-link active" href="#">Início</a></li>
+        <li><a class="nav-link" href="#">Link</a></li>
+        <li><a class="nav-link" href="#">Sobre</a></li>
+    </ul>
+
+    <form class="search-form" onsubmit="event.preventDefault();">
+        <input placeholder="Search" type="search"/>
+        <button class="btn-search" type="submit">Search</button>
+    </form>
+</nav>
+
+<div class="carousel">
+    <div class="carousel-inner" id="carousel-inner">
+        <div class="carousel-item">
+            <div class="carousel-caption">
+                <h5>primeiro islide</h5>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="carousel-caption">
+                <h5>segundo islide</h5>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="carousel-caption">
+                <h5>terceiro islide</h5>
+            </div>
+        </div>
+    </div>
+    
+    <div class="carousel-indicators">
+        <button class="indicator active" data-index="0"></button>
+        <button class="indicator" data-index="1"></button>
+        <button class="indicator" data-index="2"></button>
+    </div>
+    
+    <button class="carousel-control prev" id="prevBtn">❮</button>
+    <button class="carousel-control next" id="nextBtn">❯</button>
+</div>
+
+<footer>
+    <p>olá charlito</p>
+    <small>treinei charlito</small>
+</footer>
+
+<script>
+
+    const menuToggle = document.getElementById('mobile-menu');
+    const navList = document.getElementById('nav-list');
+
+    menuToggle.addEventListener('click', () => {
+        navList.classList.toggle('active');
+    });
+
+    // LÓGICA DO CARROSSEL
+    const inner = document.getElementById('carousel-inner');
+    const slides = document.querySelectorAll('.carousel-item');
+    const indicators = document.querySelectorAll('.indicator');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+    let autoPlayInterval;
+
+    function updateCarousel() {
+        inner.style.transform = `translateX(-${currentIndex * 100}%)`;
+        indicators.forEach((ind, i) => {
+            ind.classList.toggle('active', i === currentIndex);
+        });
+    }
+
+    function showNext() {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        updateCarousel();
+    }
+
+    function showPrev() {
+        currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+        updateCarousel();
+    }
+
+    function resetAutoPlay() {
+        clearInterval(autoPlayInterval);
+        autoPlayInterval = setInterval(showNext, 5000);
+    }
+
+    nextBtn.addEventListener('click', () => { showNext(); resetAutoPlay(); });
+    prevBtn.addEventListener('click', () => { showPrev(); resetAutoPlay(); });
+
+    indicators.forEach(indicator => {
+        indicator.addEventListener('click', () => {
+            currentIndex = parseInt(indicator.getAttribute('data-index'));
+            updateCarousel();
+            resetAutoPlay();
+        });
+    });
+
+    autoPlayInterval = setInterval(showNext, 5000);
+</script>
+</body>
+</html>
